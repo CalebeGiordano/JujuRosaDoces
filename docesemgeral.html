@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Doces em Geral | Juju Rosa Doces</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body data-page="geral">
+  <header class="topbar">
+    <div class="container topbar-content">
+      <p>Entrega em toda a cidade • Pedido mínimo R$ 25,00</p>
+      <p>WhatsApp: (11) 99999-9999</p>
+    </div>
+  </header>
+
+  <nav class="navbar">
+    <div class="container nav-content">
+      <a href="./index.html" class="logo">
+        <img src="./img/logo-jujurosa.png" alt="Logo Juju Rosa Doces" class="logo-img" />
+        <span>Juju</span>RosaDoces
+      </a>
+      <ul class="menu">
+        <li><a href="./index.html">Loja</a></li>
+        <li><a href="./bolos.html">Bolos</a></li>
+        <li><a href="./doces.html">Doces</a></li>
+        <li><a href="./docesemgeral.html" class="active">Doces em Geral</a></li>
+      </ul>
+      <button id="cartBtn" class="cart-btn">Carrinho <span id="cartCount">0</span></button>
+    </div>
+  </nav>
+
+  <main class="section container">
+    <div class="section-head">
+      <h2>Doces em Geral</h2>
+      <p>9 opções selecionadas para sua vitrine.</p>
+    </div>
+
+    <div class="shop-tools">
+      <input id="searchInput" type="text" placeholder="Buscar produto..." />
+      <select id="sortSelect">
+        <option value="default">Ordenar por</option>
+        <option value="priceAsc">Menor preço</option>
+        <option value="priceDesc">Maior preço</option>
+        <option value="nameAsc">Nome (A-Z)</option>
+      </select>
+      <label class="price-filter">
+        Preço máx: <span id="priceValue">R$ 300,00</span>
+        <input id="priceRange" type="range" min="10" max="300" step="1" value="300" />
+      </label>
+      <button id="clearFiltersBtn" class="btn-aba">Limpar filtros</button>
+    </div>
+
+    <div id="productsGrid" class="products-grid"></div>
+  </main>
+
+  <aside id="cartDrawer" class="cart-drawer" aria-hidden="true">
+    <div class="cart-head">
+      <h3>Seu Carrinho</h3>
+      <button id="closeCartBtn">✕</button>
+    </div>
+    <div id="cartItems" class="cart-items"></div>
+    <div class="cart-foot">
+      <div class="coupon-box">
+        <input id="couponInput" type="text" placeholder="Cupom (ex: JUJU10)" />
+        <button id="applyCouponBtn" class="btn-aba">Aplicar</button>
+      </div>
+      <p class="discount-line">Desconto: <strong id="discountValue">R$ 0,00</strong></p>
+      <p>Total: <strong id="cartTotal">R$ 0,00</strong></p>
+      <button id="checkoutBtn" class="btn-primary cart-checkout">Finalizar pedido</button>
+    </div>
+  </aside>
+
+  <div id="overlay" class="overlay"></div>
+
+  <div id="productModal" class="product-modal">
+    <div class="product-modal-card">
+      <button id="closeModalBtn" class="modal-close">✕</button>
+      <img id="modalImg" src="" alt="" />
+      <h3 id="modalTitle"></h3>
+      <p id="modalDesc"></p>
+      <strong id="modalPrice"></strong>
+      <button id="modalAddBtn" class="btn-primary">Adicionar ao carrinho</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <a href="./index.html">Loja</a>
+      <a href="./bolos.html">Bolos</a>
+      <a href="./doces.html">Doces</a>
+      <a href="./docesemgeral.html">Doces em Geral</a>
+    </div>
+  </footer>
+
+  <script src="./script.js"></script>
+</body>
+</html>
