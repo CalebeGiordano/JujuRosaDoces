@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="675" viewBox="0 0 900 675" role="img" aria-labelledby="title desc">
+  <title id="title">Imagem indisponivel</title>
+  <desc id="desc">Placeholder rosa para produto sem imagem</desc>
+  <rect width="900" height="675" fill="#ffe8f0"/>
+  <circle cx="720" cy="120" r="100" fill="#fff" opacity=".48"/>
+  <circle cx="145" cy="545" r="135" fill="#fff" opacity=".42"/>
+  <g transform="translate(315 160)">
+    <ellipse cx="135" cy="292" rx="190" ry="34" fill="#000" opacity=".08"/>
+    <rect x="20" y="145" width="230" height="130" rx="26" fill="#e75480"/>
+    <rect x="45" y="85" width="180" height="84" rx="24" fill="#fff7fb"/>
+    <path d="M52 132c28 30 56 30 84 0 28 30 56 30 84 0v36H52z" fill="#f3a9c2"/>
+    <circle cx="82" cy="54" r="17" fill="#b73d64"/>
+    <circle cx="135" cy="40" r="21" fill="#fff"/>
+    <circle cx="188" cy="54" r="17" fill="#b73d64"/>
+  </g>
+  <text x="450" y="555" text-anchor="middle" font-family="Arial, sans-serif" font-size="38" font-weight="700" fill="#4a2934">Juju Rosa Doces</text>
+  <text x="450" y="604" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" fill="#b73d64">Produto artesanal</text>
+</svg>

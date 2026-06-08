@@ -1,36 +1,75 @@
+function productImage(nome, categoria) {
+  const temas = {
+    bolos: { fundo: "#ffe4ee", destaque: "#c36a89" },
+    doces: { fundo: "#fff0d9", destaque: "#d88c45" },
+    geral: { fundo: "#f6e7ff", destaque: "#9b6ac8" }
+  };
+  const tema = temas[categoria] || temas.geral;
+  const svg = `
+    <svg xmlns="http://www.w3.org/2000/svg" width="900" height="675" viewBox="0 0 900 675">
+      <defs>
+        <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+          <stop stop-color="${tema.fundo}" offset="0"/>
+          <stop stop-color="#ffffff" offset="1"/>
+        </linearGradient>
+      </defs>
+      <rect width="900" height="675" fill="url(#bg)"/>
+      <circle cx="720" cy="110" r="95" fill="#ffffff" opacity=".45"/>
+      <circle cx="125" cy="545" r="135" fill="#ffffff" opacity=".4"/>
+      <g transform="translate(300 145)">
+        <ellipse cx="150" cy="320" rx="220" ry="38" fill="#000000" opacity=".08"/>
+        <rect x="20" y="165" width="260" height="145" rx="28" fill="${tema.destaque}"/>
+        <rect x="45" y="115" width="210" height="80" rx="24" fill="#fff7fb"/>
+        <path d="M55 160c30 32 62 32 92 0 30 32 62 32 92 0v35H55z" fill="#f6adc5"/>
+        <circle cx="85" cy="85" r="18" fill="${tema.destaque}"/>
+        <circle cx="150" cy="72" r="22" fill="#f6adc5"/>
+        <circle cx="215" cy="86" r="18" fill="${tema.destaque}"/>
+        <path d="M98 252h104" stroke="#fff7fb" stroke-width="18" stroke-linecap="round"/>
+      </g>
+      <text x="450" y="555" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-size="42" font-weight="700" fill="#4a2934">${nome}</text>
+      <text x="450" y="604" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-size="24" fill="${tema.destaque}">Juju Rosa Doces</text>
+    </svg>
+  `;
+  return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+}
+
+function produto(id, nome, categoria, desc, preco) {
+  return { id, nome, categoria, desc, preco, img: productImage(nome, categoria), destaque: true };
+}
+
 const catalogo = [
   // BOLOS (9)
-  { id: 1, nome: "Bolo Red Velvet", categoria: "bolos", desc: "Massa macia com cream cheese.", preco: 79.9, img: "./img/bolo-redvelvet.jpg", destaque: true },
-  { id: 2, nome: "Bolo Ninho com Morango", categoria: "bolos", desc: "Recheio cremoso com morangos frescos.", preco: 89.9, img: "./img/bolo-ninho.jpg", destaque: true },
-  { id: 3, nome: "Bolo de Chocolate Premium", categoria: "bolos", desc: "Chocolate intenso e cobertura especial.", preco: 84.9, img: "./img/bolo-chocolate.jpg", destaque: true },
-  { id: 4, nome: "Bolo de Limão Siciliano", categoria: "bolos", desc: "Sabor cítrico leve e elegante.", preco: 76.9, img: "./img/bolo-limao.jpg", destaque: true },
-  { id: 5, nome: "Bolo de Cenoura com Brigadeiro", categoria: "bolos", desc: "Clássico com cobertura cremosa.", preco: 69.9, img: "./img/bolo-cenoura.jpg", destaque: true },
-  { id: 6, nome: "Bolo de Frutas Vermelhas", categoria: "bolos", desc: "Massa amanteigada com frutas selecionadas.", preco: 92.9, img: "./img/bolo-frutas.jpg", destaque: true },
-  { id: 7, nome: "Bolo de Pistache", categoria: "bolos", desc: "Sabor sofisticado com cobertura fina.", preco: 97.9, img: "./img/bolo-pistache.jpg", destaque: true },
-  { id: 8, nome: "Bolo de Doce de Leite", categoria: "bolos", desc: "Recheio cremoso e massa fofinha.", preco: 82.9, img: "./img/bolo-docedeleite.jpg", destaque: true },
-  { id: 9, nome: "Bolo Prestígio", categoria: "bolos", desc: "Chocolate com coco em equilíbrio perfeito.", preco: 86.9, img: "./img/bolo-prestigio.jpg", destaque: true },
+  produto(1, "Bolo Red Velvet", "bolos", "Massa macia com cream cheese.", 79.9),
+  produto(2, "Bolo Ninho com Morango", "bolos", "Recheio cremoso com morangos frescos.", 89.9),
+  produto(3, "Bolo de Chocolate Premium", "bolos", "Chocolate intenso e cobertura especial.", 84.9),
+  produto(4, "Bolo de Limão Siciliano", "bolos", "Sabor cítrico leve e elegante.", 76.9),
+  produto(5, "Bolo de Cenoura com Brigadeiro", "bolos", "Clássico com cobertura cremosa.", 69.9),
+  produto(6, "Bolo de Frutas Vermelhas", "bolos", "Massa amanteigada com frutas selecionadas.", 92.9),
+  produto(7, "Bolo de Pistache", "bolos", "Sabor sofisticado com cobertura fina.", 97.9),
+  produto(8, "Bolo de Doce de Leite", "bolos", "Recheio cremoso e massa fofinha.", 82.9),
+  produto(9, "Bolo Prestígio", "bolos", "Chocolate com coco em equilíbrio perfeito.", 86.9),
 
   // DOCES (9)
-  { id: 11, nome: "Brigadeiro Gourmet", categoria: "doces", desc: "Caixa com 12 unidades artesanais.", preco: 32.9, img: "./img/brigadeiro.jpg", destaque: true },
-  { id: 12, nome: "Beijinho Premium", categoria: "doces", desc: "Coco nobre e textura cremosa.", preco: 34.9, img: "./img/beijinho.jpg", destaque: true },
-  { id: 13, nome: "Casadinho Fino", categoria: "doces", desc: "Combinação perfeita de sabores.", preco: 36.9, img: "./img/casadinho.jpg", destaque: true },
-  { id: 14, nome: "Trufa Belga", categoria: "doces", desc: "Recheio intenso com chocolate belga.", preco: 39.9, img: "./img/trufa.jpg", destaque: true },
-  { id: 15, nome: "Camafeu de Nozes", categoria: "doces", desc: "Doce fino tradicional de festa.", preco: 42.9, img: "./img/camafeu.jpg", destaque: true },
-  { id: 16, nome: "Brigadeiro de Pistache", categoria: "doces", desc: "Sabor sofisticado e delicado.", preco: 44.9, img: "./img/pistache.jpg", destaque: true },
-  { id: 17, nome: "Olho de Sogra Gourmet", categoria: "doces", desc: "Coco e ameixa em versão premium.", preco: 37.9, img: "./img/olho-de-sogra.jpg", destaque: true },
-  { id: 18, nome: "Bicho de Pé", categoria: "doces", desc: "Doce delicado com toque de morango.", preco: 33.9, img: "./img/bicho-de-pe.jpg", destaque: true },
-  { id: 19, nome: "Doce de Leite com Nozes", categoria: "doces", desc: "Cremoso e crocante na medida.", preco: 41.9, img: "./img/doce-nozes.jpg", destaque: true },
+  produto(11, "Brigadeiro Gourmet", "doces", "Caixa com 12 unidades artesanais.", 32.9),
+  produto(12, "Beijinho Premium", "doces", "Coco nobre e textura cremosa.", 34.9),
+  produto(13, "Casadinho Fino", "doces", "Combinação perfeita de sabores.", 36.9),
+  produto(14, "Trufa Belga", "doces", "Recheio intenso com chocolate belga.", 39.9),
+  produto(15, "Camafeu de Nozes", "doces", "Doce fino tradicional de festa.", 42.9),
+  produto(16, "Brigadeiro de Pistache", "doces", "Sabor sofisticado e delicado.", 44.9),
+  produto(17, "Olho de Sogra Gourmet", "doces", "Coco e ameixa em versão premium.", 37.9),
+  produto(18, "Bicho de Pé", "doces", "Doce delicado com toque de morango.", 33.9),
+  produto(19, "Doce de Leite com Nozes", "doces", "Cremoso e crocante na medida.", 41.9),
 
   // DOCES EM GERAL (9)
-  { id: 21, nome: "Kit Festa Rosa", categoria: "geral", desc: "Mini bolo + doces + cupcakes.", preco: 179.9, img: "./img/kit-festa.jpg", destaque: true },
-  { id: 22, nome: "Cheesecake Frutas Vermelhas", categoria: "geral", desc: "Sobremesa artesanal premium.", preco: 24.9, img: "./img/cheesecake.jpg", destaque: true },
-  { id: 23, nome: "Pudim Gourmet", categoria: "geral", desc: "Calda caramelizada artesanal.", preco: 19.9, img: "./img/pudim.jpg", destaque: true },
-  { id: 24, nome: "Torta de Morango", categoria: "geral", desc: "Creme leve com morangos frescos.", preco: 34.9, img: "./img/torta-morango.jpg", destaque: true },
-  { id: 25, nome: "Cupcake Floral", categoria: "geral", desc: "Cupcake decorado com buttercream.", preco: 12.9, img: "./img/cupcake-floral.jpg", destaque: true },
-  { id: 26, nome: "Macaron Sortido", categoria: "geral", desc: "Caixa com 6 sabores especiais.", preco: 49.9, img: "./img/macaron.jpg", destaque: true },
-  { id: 27, nome: "Palha Italiana Gourmet", categoria: "geral", desc: "Textura macia e chocolate nobre.", preco: 18.9, img: "./img/palha-italiana.jpg", destaque: true },
-  { id: 28, nome: "Brownie Recheado", categoria: "geral", desc: "Brownie intenso com recheio cremoso.", preco: 16.9, img: "./img/brownie.jpg", destaque: true },
-  { id: 29, nome: "Mini Torta de Limão", categoria: "geral", desc: "Doce equilibrado e refrescante.", preco: 14.9, img: "./img/mini-torta-limao.jpg", destaque: true }
+  produto(21, "Kit Festa Rosa", "geral", "Mini bolo + doces + cupcakes.", 179.9),
+  produto(22, "Cheesecake Frutas Vermelhas", "geral", "Sobremesa artesanal premium.", 24.9),
+  produto(23, "Pudim Gourmet", "geral", "Calda caramelizada artesanal.", 19.9),
+  produto(24, "Torta de Morango", "geral", "Creme leve com morangos frescos.", 34.9),
+  produto(25, "Cupcake Floral", "geral", "Cupcake decorado com buttercream.", 12.9),
+  produto(26, "Macaron Sortido", "geral", "Caixa com 6 sabores especiais.", 49.9),
+  produto(27, "Palha Italiana Gourmet", "geral", "Textura macia e chocolate nobre.", 18.9),
+  produto(28, "Brownie Recheado", "geral", "Brownie intenso com recheio cremoso.", 16.9),
+  produto(29, "Mini Torta de Limão", "geral", "Doce equilibrado e refrescante.", 14.9)
 ];
 
 const page = document.body.dataset.page;
@@ -123,7 +162,7 @@ function renderProdutos() {
       const fav = favoritos.includes(p.id);
       return `
       <article class="product-card">
-        <img class="product-img" src="${p.img}" alt="${p.nome}" onerror="this.src='./img/placeholder.jpg'" />
+        <img class="product-img" src="${p.img}" alt="${p.nome}" onerror="this.src='./img/placeholder.svg'" />
         <div class="product-body">
           <h3>${p.nome}</h3>
           <p>${p.desc}</p>
@@ -327,6 +366,9 @@ overlay?.addEventListener("click", fecharCarrinho);
 closeModalBtn?.addEventListener("click", fecharModalProduto);
 productModal?.addEventListener("click", (e) => {
   if (e.target.id === "productModal") fecharModalProduto();
+});
+modalImg?.addEventListener("error", () => {
+  modalImg.src = "./img/placeholder.svg";
 });
 modalAddBtn?.addEventListener("click", () => {
   if (produtoModalAtual) adicionarCarrinho(produtoModalAtual);

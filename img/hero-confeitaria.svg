@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
+  <title id="title">Mesa de confeitaria Juju Rosa Doces</title>
+  <desc id="desc">Ilustracao decorativa com bolos, doces e tons de rosa</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop stop-color="#6c2940" offset="0"/>
+      <stop stop-color="#e75480" offset=".55"/>
+      <stop stop-color="#fff0f6" offset="1"/>
+    </linearGradient>
+    <radialGradient id="light" cx=".72" cy=".28" r=".54">
+      <stop stop-color="#ffffff" stop-opacity=".75" offset="0"/>
+      <stop stop-color="#ffffff" stop-opacity="0" offset="1"/>
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#bg)"/>
+  <rect width="1600" height="1000" fill="url(#light)"/>
+  <circle cx="1380" cy="170" r="180" fill="#fff" opacity=".16"/>
+  <circle cx="1260" cy="815" r="240" fill="#fff" opacity=".18"/>
+  <circle cx="180" cy="820" r="170" fill="#331520" opacity=".28"/>
+  <g transform="translate(875 250)">
+    <ellipse cx="260" cy="500" rx="360" ry="55" fill="#331520" opacity=".22"/>
+    <rect x="92" y="255" width="336" height="205" rx="40" fill="#7f3049"/>
+    <rect x="126" y="152" width="268" height="146" rx="38" fill="#fff7fb"/>
+    <path d="M140 240c41 45 83 45 124 0 42 45 83 45 125 0v58H140z" fill="#f2a5bf"/>
+    <path d="M164 388h192" stroke="#fff7fb" stroke-width="28" stroke-linecap="round"/>
+    <circle cx="170" cy="115" r="24" fill="#7f3049"/>
+    <circle cx="260" cy="91" r="31" fill="#fff7fb"/>
+    <circle cx="350" cy="115" r="24" fill="#7f3049"/>
+  </g>
+  <g transform="translate(980 705)" fill="#fff7fb">
+    <circle cx="0" cy="0" r="42"/>
+    <circle cx="105" cy="-18" r="38"/>
+    <circle cx="210" cy="0" r="42"/>
+    <circle cx="315" cy="-18" r="38"/>
+  </g>
+  <path d="M0 800c205-74 382-67 530 22 171 103 340 111 507 24 178-93 365-93 563 0v154H0z" fill="#fff7fb" opacity=".18"/>
+</svg>

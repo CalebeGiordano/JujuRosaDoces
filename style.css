@@ -96,13 +96,14 @@ html, body {
   align-items: center;
   overflow: hidden;
 }
-.hero-video {
+.hero-visual {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: center 38%;
+  background:
+    linear-gradient(120deg, rgba(38,16,24,.46), rgba(38,16,24,.12)),
+    url("./img/hero-confeitaria.svg") center / cover no-repeat;
   transform: scale(1.04);
 }
 .hero-overlay {
@@ -373,4 +374,79 @@ html, body {
   justify-content: center;
   gap: 24px;
   flex-wrap: wrap;
+}
+.footer-content a {
+  color: #f4e8ed;
+  text-decoration: none;
+  font-weight: 500;
+}
+.footer-content a:hover { color: #ffd1df; }
+.footer-copy {
+  margin-top: 12px;
+  color: #d9c5ce;
+  font-size: .86rem;
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .nav-content {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 14px 0;
+  }
+
+  .menu {
+    flex-wrap: wrap;
+    gap: 10px 14px;
+  }
+
+  .shop-tools {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .products-grid {
+    grid-template-columns: repeat(2, minmax(180px, 1fr));
+  }
+}
+
+@media (max-width: 620px) {
+  .topbar-content {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .logo {
+    font-size: 1.45rem;
+  }
+
+  .hero {
+    min-height: 620px;
+  }
+
+  .hero-content {
+    padding: 42px 0;
+  }
+
+  .shop-tools,
+  .products-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .coupon-box {
+    flex-direction: column;
+  }
+
+  .product-footer {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .product-card .card-actions {
+    flex-direction: column;
+  }
+
+  .footer-content {
+    gap: 12px;
+  }
 }
